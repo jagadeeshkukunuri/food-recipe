@@ -1,0 +1,94 @@
+/* Mobile-first, warm food theme */
+:root{
+  --accent:#ff6f3c;
+  --muted:#6b6b6b;
+  --card:#ffffff;
+  --bg:linear-gradient(180deg,#fffaf3,#fff6e8);
+  --radius:12px;
+  --shadow: 0 8px 26px rgba(9,9,10,0.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#222}
+#app{max-width:980px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.brand{font-weight:800;color:var(--accent);font-size:1.05rem;color:#222}
+.top-right{display:flex;gap:10px;align-items:center}
+.welcome{font-weight:600;color:#444}
+.btn-link{background:none;border:0;color:var(--accent);cursor:pointer}
+
+
+/* Views */
+.view{display:none;padding:12px;animation:fadeIn .28s ease forwards}
+.view.active{display:block}
+
+/* Center card (login) */
+.card{background:var(--card);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.center-card{max-width:420px;margin:18vh auto;text-align:center}
+.hero{font-size:2.2rem;color:var(--accent);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:12px}
+.form{display:flex;flex-direction:column;gap:10px}
+.form label{display:flex;flex-direction:column;text-align:left;font-size:.95rem}
+.form input{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+.btn-primary{background:linear-gradient(180deg,#ff8a5a,#ff6f3c);color:#fff;border:0;padding:12px;border-radius:10px;cursor:pointer;box-shadow:0 8px 20px rgba(255,111,60,0.14)}
+
+/* Home */
+.home-hero{margin:10px 0;padding:18px;text-align:center}
+.category-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.big-btn{background:#fff;border-radius:12px;padding:14px 18px;border:0;color:var(--accent);font-weight:700;box-shadow:var(--shadow);cursor:pointer;min-width:160px}
+.big-btn:active{transform:scale(.98)}
+.nav-card{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.nav-item{background:#fff;border:0;padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+/* List grid */
+.list-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.food-card{background:#fff;padding:8px;border-radius:10px;box-shadow:var(--shadow);text-align:center;cursor:pointer;transition:transform .15s}
+.food-card:hover{transform:translateY(-6px)}
+.food-card img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.food-card h4{margin:8px 0 4px;color:var(--accent)}
+
+/* Recipe */
+.recipe-header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.recipe-body{display:flex;flex-direction:column;gap:12px}
+.left-col{flex:1}
+.right-col{width:100%}
+.recipe-img{width:100%;height:220px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);display:block;margin-bottom:10px}
+
+/* members row */
+.members-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.members-row input{width:84px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);text-align:center}
+.member-actions{display:flex;gap:8px}
+
+/* ingredients */
+.ingredients-card{margin-top:8px}
+.ingredients-list{display:flex;flex-direction:column;gap:10px}
+.ingredient-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ingredient-left{display:flex;flex-direction:column;align-items:flex-start;min-width:120px}
+.ing-name{font-weight:700}
+.ing-unit{color:var(--muted);font-size:.9rem}
+.ing-qty{display:flex;align-items:center;gap:6px}
+.qty-btn{padding:6px 8px;border-radius:8px;border:0;background:#f2f2f2;cursor:pointer}
+.qty-input{width:90px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);text-align:center}
+
+/* procedure */
+.procedure-card{margin-top:6px}
+.procedure-list{padding-left:16px}
+
+/* footer */
+.footer{padding:14px;text-align:center;color:var(--muted);margin-top:auto}
+
+/* small helpers */
+.ghost{background:#fff;border:0;padding:8px;border-radius:10px;cursor:pointer}
+.small{padding:8px 10px;border-radius:8px;border:0}
+
+/* animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* responsive desktop tweaks */
+@media(min-width:900px){
+  .recipe-body{flex-direction:row}
+  .right-col{width:360px}
+  .center-card{margin-top:10vh}
+}

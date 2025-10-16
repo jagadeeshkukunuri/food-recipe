@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food Recipe - Mobile Friendly</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- TOP NAV -->
+    <header class="topbar">
+      <div class="brand">🍲 Food Recipe</div>
+      <div class="top-right">
+        <span id="welcomeUser" class="welcome"></span>
+        <button id="signOutBtn" class="btn-link" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <!-- LOGIN VIEW -->
+    <main id="loginView" class="view active">
+      <div class="card center-card">
+        <h1 class="hero">Welcome</h1>
+        <p class="sub">Login to access recipes and save your custom quantities.</p>
+
+        <form id="loginForm" class="form">
+          <label>Username
+            <input id="username" required />
+          </label>
+          <label>Password
+            <input id="password" type="password" required />
+          </label>
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <p class="muted"></p>
+      </div>
+    </main>
+
+    <!-- HOME VIEW -->
+    <main id="homeView" class="view">
+      <div class="home-hero card">
+        <h2 id="homeGreeting">Welcome!</h2>
+        <p class="muted">Choose a category to start cooking</p>
+
+        <div class="category-buttons">
+          <button class="category big-btn" data-cat="tiffin">Tiffins</button>
+          <button class="category big-btn" data-cat="lunch">Lunch</button>
+          <button class="category big-btn" data-cat="dinner">Dinner</button>
+        </div>
+      </div>
+
+ 
+    </main>
+
+    <!-- LIST VIEW (category items) -->
+    <main id="listView" class="view">
+      <div class="list-header">
+        <button id="listBack" class="ghost">← Back</button>
+        <h2 id="listTitle">Category</h2>
+      </div>
+      <div id="cards" class="grid"></div>
+    </main>
+
+    <!-- RECIPE VIEW -->
+    <main id="recipeView" class="view">
+      <div class="recipe-header">
+        <button id="recipeBack" class="ghost">← Back</button>
+        <h2 id="recipeTitle">Recipe</h2>
+      </div>
+
+      <div class="recipe-body">
+        <div class="left-col">
+          <img id="recipeImg" class="recipe-img" alt="recipe image" />
+          <div class="members-row card">
+            <label>How many members?
+              <input id="membersInput" type="number" min="1" value="1">
+            </label>
+            <div class="member-actions">
+              <button id="saveBtn" class="btn">Save</button>
+              <button id="resetBtn" class="ghost">Reset</button>
+            </div>
+          </div>
+
+          <div class="card ingredients-card">
+            <h3>Ingredients</h3>
+            <div id="ingredientsList" class="ingredients-list"></div>
+          </div>
+
+          <div class="card prompt-card">
+            <h3>Prompt</h3>
+            <p id="recipePrompt" class="prompt"></p>
+          </div>
+        </div>
+
+        <aside class="right-col">
+          <div class="card procedure-card">
+            <h3>How to prepare</h3>
+            <ol id="procedureList" class="procedure-list"></ol>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <small>© 2025 Food Recipe — Frontend Demo • Mobile-first</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
